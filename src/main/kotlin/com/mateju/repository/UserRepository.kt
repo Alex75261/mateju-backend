@@ -5,6 +5,7 @@ import kotlinx.serialization.json.Json
 
 fun interface UserRepository {
     fun findByUsername(username: String): StoredUser?
+    fun create(user: StoredUser): Boolean = false
 }
 
 /**

@@ -16,6 +16,9 @@ data class LoginRequest(
     val password: String,
 )
 
+@Serializable
+data class RegisterRequest(val username: String, val password: String, val displayName: String)
+
 /** User record persisted in the local prototype data file. */
 @Serializable
 data class StoredUser(

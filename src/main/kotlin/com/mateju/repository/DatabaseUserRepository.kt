@@ -58,6 +58,17 @@ class DatabaseUserRepository(databaseUrl: String) : UserRepository, AutoCloseabl
             }
         }
 
+    override fun create(user: StoredUser): Boolean = dataSource.connection.use { connection ->
+        connection.prepareStatement("INSERT INTO users (id, username, password, display_name, role) VALUES (?, ?, ?, ?, ?) ON CONFLICT (username) DO NOTHING").use { statement ->
+            statement.setString(1, user.id)
+            statement.setString(2, user.username)
+            statement.setString(3, user.password)
+            statement.setString(4, user.displayName)
+            statement.setString(5, user.role.name)
+            statement.executeUpdate() == 1
+        }
+    }
+
     override fun close() = dataSource.close()
 }
 
